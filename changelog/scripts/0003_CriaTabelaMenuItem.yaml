@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: Cria tabela MenuItem
+      author: Rafael
+      changes:
+        - createTable:
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: Key
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: MenuId
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Nome
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Descricao
+                  type: varchar(500)
+              - column:
+                  name: Link
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Ativo
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: CriadoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: AlteradoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        -  addForeignKeyConstraint:
+            baseColumnNames: MenuId
+            baseTableName: MenuItem
+            constraintName: FK_MenuItem_Menu_MenuId
+            referencedColumnNames: Id
+            referencedTableName: Menu
+            onDelete: RESTRICT
+  - changeSet:
+      id: Libera permissão na tabela 
+      author: Rafael
+      changes:
+        - sql:
+            sql:
+              GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO servico_hub;
+              GRANT ALL ON ALL TABLES IN SCHEMA public TO servico_hub;

@@ -1,0 +1,63 @@
+databaseChangeLog:
+  - changeSet:
+      id: Cria tabela MenuItemFavorito
+      author: Rafael
+      changes:
+        - createTable:
+            tableName: MenuItemFavorito
+            columns:
+              - column:
+                  name: Id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: Key
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Email
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: MenuItemId
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Ativo
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: CriadoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: AlteradoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        -  addForeignKeyConstraint:
+            baseColumnNames: MenuItemId
+            baseTableName: MenuItemFavorito
+            constraintName: FK_MenuItemFavorito_MenuItem_MenuItemId
+            referencedColumnNames: Id
+            referencedTableName: MenuItem
+            onDelete: RESTRICT
+  - changeSet:
+      id: Libera permissão na tabela 
+      author: Rafael
+      changes:
+        - sql:
+            sql:
+              GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO servico_hub;
+              GRANT ALL ON ALL TABLES IN SCHEMA public TO servico_hub;

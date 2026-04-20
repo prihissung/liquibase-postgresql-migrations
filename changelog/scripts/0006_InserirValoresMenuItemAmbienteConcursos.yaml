@@ -1,0 +1,176 @@
+seChangeLog:
+  - changeSet:
+      id: inserir-menu-item-ambiente-concursos
+      author: priscilla
+      changes:
+
+        # =========================
+        # CONCURSOS
+        # =========================
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: 311a1826-b8c5-45ef-89fc-be0c55d10289
+              - column:
+                  name: Nome
+                  value: Novo Concurso
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = 'c66e29dd-6f20-4049-9f59-073c546b4a70')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.educacao.com.br/gestao/cadastrar/
+              - column:
+                  name: Descricao
+                  value: Crie e configure um novo processo de concurso publico
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: 7f57063b-02c9-426e-9684-c5f8b34fc626
+              - column:
+                  name: Nome
+                  value: Listar Concursos
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = 'c66e29dd-6f20-4049-9f59-073c546b4a70')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.educacao.com.br/gestao/cadastrar/
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        # =========================
+        # CURSOS
+        # =========================
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: 31f21beb-e07f-4a78-a971-b3abac2c05aa
+              - column:
+                  name: Nome
+                  value: Grade
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = '24dca928-4e28-4c2b-81e4-91833ac3a1d7')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.animaeducacao.com.br/gestao-concursos/grades-curriculares-associadas
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: fd05a073-a019-4ffe-b03d-2eaf92751f0b
+              - column:
+                  name: Nome
+                  value: Portfolio de Ofertas
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = '24dca928-4e28-4c2b-81e4-91833ac3a1d7')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.animaeducacao.com.br/gestao-concursos/portfolio-ofertas
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: 97842022-defe-4adf-a72e-c570c1377484
+              - column:
+                  name: Nome
+                  value: Conversao de Ofertas
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = '24dca928-4e28-4c2b-81e4-91833ac3a1d7')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.animaeducacao.com.br/gestao-concursos/conversoes
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        # =========================
+        # RELATORIOS
+        # =========================
+
+        - insert:
+            schemaName: public
+            tableName: MenuItem
+            columns:
+              - column:
+                  name: Key
+                  value: c22f3f33-d09a-4808-a2f1-e0996f17d90a
+              - column:
+                  name: Nome
+                  value: Planilhao todos os status
+              - column:
+                  name: MenuId
+                  valueComputed: (SELECT "Id" FROM "Menu" WHERE "Key" = '583f0204-e31e-4e33-b1a2-0db99565c7f0')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.animaeducacao.com.br/gestao-concursos/relatorios
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()

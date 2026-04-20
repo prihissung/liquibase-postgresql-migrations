@@ -1,0 +1,76 @@
+databaseChangeLog:
+  - changeSet:
+      id: Cria tabela Menu
+      author: Rafael
+      changes:
+        - createTable:
+            tableName: Menu
+            columns:
+              - column:
+                  name: Id
+                  autoIncrement: true
+                  type: integer
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: Key
+                  type: uuid
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Nome
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: AmbienteId
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Link
+                  type: varchar(255)
+              - column:
+                  name: Icone
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Cor
+                  type: varchar(16)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Ativo
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: CriadoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+              - column:
+                  name: AlteradoEm
+                  type: timestamp
+                  defaultValueComputed: now()
+                  constraints:
+                    nullable: false
+        -  addForeignKeyConstraint:
+            baseColumnNames: AmbienteId
+            baseTableName: Menu
+            constraintName: FK_Menu_Ambiente_AmbienteId
+            referencedColumnNames: Id
+            referencedTableName: Ambiente
+            onDelete: RESTRICT
+  - changeSet:
+      id: Libera permissão na tabela 
+      author: Rafael
+      changes:
+        - sql:
+            sql:
+              GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO servico_hub;
+              GRANT ALL ON ALL TABLES IN SCHEMA public TO servico_hub;

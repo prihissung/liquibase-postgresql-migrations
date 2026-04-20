@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: Criação da tabela de ambientes
+      author: yolando queiroz
+      changes:
+        - createTable:
+            tableName: Ambiente
+            columns:
+              - column:
+                  name: Id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: Key
+                  type: uuid
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Nome
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Descricao
+                  type: varchar(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: Link
+                  type: varchar(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: Ativo
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: Icone
+                  type: varchar(100)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: Cor
+                  type: varchar(16)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: Role
+                  type: varchar(100)
+                  constraints:
+                    nullable: false

@@ -1,0 +1,124 @@
+databaseChangeLog:
+  - changeSet:
+      id: insert-menu-ambiente-concursos
+      author: priscilla
+      changes:
+
+        - insert:
+            schemaName: public
+            tableName: Menu
+            columns:
+              - column:
+                  name: Key
+                  value: 02e8f4a5-b3dd-41de-a8ac-f9de00d24ad6
+              - column:
+                  name: Nome
+                  value: Inicio
+              - column:
+                  name: AmbienteId
+                  valueComputed: (SELECT "Id" FROM "Ambiente" WHERE "Key" = '11111111-1111-1111-1111-111111111111')
+              - column:
+                  name: Link
+                  value: https://cloudapp-dev.educacao.com.br/gestao/cadastrar/
+              - column:
+                  name: Icone
+                  value: house
+              - column:
+                  name: Cor
+                  value: "#1447E6"
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: Menu
+            columns:
+              - column:
+                  name: Key
+                  value: c66e29dd-6f20-4049-9f59-073c546b4a70
+              - column:
+                  name: Nome
+                  value: Concursos
+              - column:
+                  name: AmbienteId
+                  valueComputed: (SELECT "Id" FROM "Ambiente" WHERE "Key" = '11111111-1111-1111-1111-111111111111')
+              - column:
+                  name: Icone
+                  value: award
+              - column:
+                  name: Cor
+                  value: "#1447E6"
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: Menu
+            columns:
+              - column:
+                  name: Key
+                  value: 24dca928-4e28-4c2b-81e4-91833ac3a1d7
+              - column:
+                  name: Nome
+                  value: Cursos
+              - column:
+                  name: AmbienteId
+                  valueComputed: (SELECT "Id" FROM "Ambiente" WHERE "Key" = '11111111-1111-1111-1111-111111111111')
+              - column:
+                  name: Icone
+                  value: graduation-cap
+              - column:
+                  name: Cor
+                  value: "#1447E6"
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
+
+        - insert:
+            schemaName: public
+            tableName: Menu
+            columns:
+              - column:
+                  name: Key
+                  value: 583f0204-e31e-4e33-b1a2-0db99565c7f0
+              - column:
+                  name: Nome
+                  value: Relatorios
+              - column:
+                  name: AmbienteId
+                  valueComputed: (SELECT "Id" FROM "Ambiente" WHERE "Key" = '11111111-1111-1111-1111-111111111111')
+              - column:
+                  name: Icone
+                  value: file-text
+              - column:
+                  name: Cor
+                  value: "#1447E6"
+              - column:
+                  name: Ativo
+                  valueBoolean: true
+              - column:
+                  name: CriadoEm
+                  valueComputed: NOW()
+              - column:
+                  name: AlteradoEm
+                  valueComputed: NOW()
